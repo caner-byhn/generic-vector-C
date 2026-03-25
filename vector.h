@@ -22,5 +22,7 @@ void vector_get(Vector *v, size_t index, void *out);
 
 void* vector_get_ptr(Vector *v, size_t index);
 
+void vector_free(Vector *v);
+
 
 #endif // vector_h //

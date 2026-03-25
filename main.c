@@ -1,17 +1,22 @@
 #include "vector.h"
-#include <stdlib.h>
+#include "darray.h"
 #include <stdio.h>
 
 
 int main() {
-    Vector vec;
-    init_vector(&vec, sizeof(int));
+    Numbers da = {0};
 
-    int a = 5;
-    vector_push(&vec, &a);
+    da_append(da, 2);
 
-    int element = 0;
-    vector_get(&vec, 0, &element);
+    printf("Test: %d\n", da.data[0]);
 
-    printf("Test : %d\n", element);
+
+    Vector v1;
+    init_vector(&v1, sizeof(int));
+    vector_push(&v1, &(int){5});
+
+    printf("Test Vector: %d", *(int*)vector_get_ptr(&v1, 0));
+
+    vector_erase(&v1, 0);
+    vector_free(&v1);
 }

@@ -34,9 +34,9 @@ void vector_erase(Vector *v, size_t index) {
 
     char *start = v->data + index * v->element_size;
     char *next = start + v->element_size;
-    
+
     // Formula in paranthesis gives number of elements after start.
-    // So we know exactly how many bytes to shift back within our allocated data.
+    // Multiplied with the element size we know exactly how many bytes to shift back within our allocated data.
     size_t bytes_to_move = (v->size - index - 1) * v->element_size;
     memmove(start, next, bytes_to_move);
     v->size--;
@@ -44,13 +44,23 @@ void vector_erase(Vector *v, size_t index) {
 
 void vector_get(Vector *v, size_t index, void *out) {
     if (index >= v->size) {
-        printf("Cannot get out of bounds element.\n");
+        printf("[OUT_OF_BOUNDS_ACCESS]\n");
         return;
     }
     memcpy(out, v->data + index * v->element_size, v->element_size);
 }
 
 void* vector_get_ptr(Vector *v, size_t index) {
-    if (index >= v->size) return NULL;
+    if (index >= v->size) {
+        printf("[OUT_OF_BOUNDS_ACCESS]\n");
+        return NULL;
+    }
     return v->data + index * v->element_size;
+}
+
+void vector_free(Vector *v) {
+    free(v->data);
+    v->data = NULL;
+    v->capacity = 0;
+    v->size = 0;
 }
