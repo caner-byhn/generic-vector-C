@@ -12,9 +12,9 @@ typedef struct {
 } Vector;
 
 
-void init_vector(Vector *v, size_t element_size);
+int init_vector(Vector *v, size_t element_size);
 
-void vector_push(Vector *v, void *element);
+int vector_push(Vector *v, void *element);
 
 void vector_erase(Vector *v, size_t index);
 
